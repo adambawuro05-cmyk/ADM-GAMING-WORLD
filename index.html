@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ADM GAMING WORLD - Official Groups & Membership</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-dark: #13092a;
+      --primary-mid: #191c3a;
+      --primary-light: #222b44;
+      --accent-cyan: #00ffe7;
+      --accent-magenta: #ff00cc;
+      --text-main: #f6f6f6;
+      --text-secondary: #b2d2f8;
+      --card-bg: #232e4c;
+      --gray-bg: #18181a;
+      --footer-bg: #141b2d;
+    }
+    body {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-mid) 100%);
+      color: var(--text-main);
+      font-family: 'Roboto', Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+    }
+    nav {
+      background: var(--footer-bg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0.5rem 0;
+      font-family: 'Orbitron', Arial, sans-serif;
+      font-size: 1.1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px #0006;
+    }
+    nav .brand {
+      font-size: 1.45rem;
+      color: var(--accent-cyan);
+      margin-right: 2rem;
+      letter-spacing: 2px;
+      font-weight: bold;
+      text-shadow: 0 2px 12px var(--accent-magenta);
+    }
+    nav button {
+      color: var(--text-main);
+      background: none;
+      border: none;
+      margin: 0 10px;
+      padding: 8px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      transition: background 0.12s, color 0.12s;
+    }
+    nav button.active, nav button:hover {
+      background: var(--accent-magenta);
+      color: var(--primary-dark);
+    }
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 2rem 1rem;
+      min-height: 70vh;
+    }
+    .hero {
+      text-align: center;
+      margin-top: 2rem;
+      padding: 2rem 1rem;
+      border-radius: 18px;
+      background: linear-gradient(120deg, var(--primary-light) 70%, var(--primary-mid) 100%);
+      box-shadow: 0 8px 40px #00000099;
+    }
+    .hero h1 {
+      font-size: 2.7rem;
+      color: var(--accent-cyan);
+      font-family: 'Orbitron', Arial, sans-serif;
+      margin-bottom: 0.5rem;
+      letter-spacing: 4px;
+      text-shadow: 0 4px 20px var(--accent-magenta);
+    }
+    .hero p {
+      font-size: 1.18rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.3rem;
+      letter-spacing: 1px;
+    }
+    .hero .cta-btn {
+      background: var(--accent-cyan);
+      color: var(--primary-dark);
+      font-family: 'Orbitron', Arial, sans-serif;
+      font-size: 1.1rem;
+      padding: 14px 38px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-top: 2rem;
+      box-shadow: 0 2px 8px var(--accent-magenta);
+      transition: background 0.15s, color 0.15s;
+    }
+    .hero .cta-btn:hover {
+      background: var(--accent-magenta);
+      color: var(--accent-cyan);
+    }
+    section {
+      margin-top: 2.7rem;
+    }
+    .ad-banner {
+      margin: 1.2rem 0;
+      text-align: center;
+      background: var(--primary-light);
+      color: var(--accent-magenta);
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      box-shadow: 0 2px 12px var(--accent-magenta);
+      font-family: 'Orbitron', Arial, sans-serif;
+    }
+    .games-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 1.5rem;
+      justify-content: center;
+    }
+    .game-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 1.2rem 1rem 2rem 1rem;
+      width: 230px;
+      box-shadow: 0 2px 24px var(--primary-light);
+      text-align: center;
+      position: relative;
+      transition: transform 0.14s;
+      margin-bottom:1rem;
+      border: 1px solid var(--accent-cyan);
+    }
+    .game-card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 8px 40px var(--accent-magenta);
+      border: 1px solid var(--accent-magenta);
+    }
+    .game-card h2 {
+      font-size: 1.18rem;
+      color: var(--accent-cyan);
+      margin-bottom: 0.6rem;
+      font-family: 'Orbitron', Arial, sans-serif;
+      letter-spacing: 2px;
+    }
+    .game-card p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      margin-bottom: 0.7rem;
+      min-height: 40px;
+    }
+    .game-card img {
+      width: 90px; height: 90px;
+      border-radius: 12px;
+      object-fit: cover;
+      margin-bottom: 0.7rem;
+      background: var(--primary-mid);
+      border: 2px solid var(--accent-cyan);
+      box-shadow: 0 2px 10px var(--accent-magenta);
+    }
+    .game-card button {
+      background: var(--accent-magenta);
+      color: var(--accent-cyan);
+      padding: 8px 22px;
+      border-radius: 8px;
+      border: none;
+      font-family: 'Orbitron', Arial, sans-serif;
+      font-weight: bold;
+      font-size: 1.04rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      box-shadow: 0 2px 12px var(--accent-magenta);
+      margin-top: 6px;
+    }
+    .game-card button:hover {
+      background: var(--accent-cyan);
+      color: var(--accent-magenta);
+    }
+    .group-list {
+      margin-top:2rem;
+      background:var(--primary-light);
+      border-radius:14px;
+      box-shadow:0 2px 24px var(--primary-mid);
+      padding:1.2rem 1rem;
+      min-height:80px;
+      border: 1px solid var(--accent-cyan);
+    }
+    .group-list h2 {
+      font-size: 1.15rem;
+      color: var(--accent-magenta);
+      margin-bottom:0.8rem;
+      font-family: 'Orbitron', Arial, sans-serif;
+      text-align:center;
+    }
+    .group-list ul {
+      list-style:none;
+      padding:0;
+      margin:0;
+      text-align:left;
+      font-size:1rem;
+      color:var(--accent-cyan);
+    }
+    .group-list li {
+      margin-bottom:0.3rem;
+      padding-left:0.5rem;
+    }
+    .game-group-modal {
+      position:fixed;
+      top:0;left:0;width:100vw;height:100vh;
+      background:rgba(18,24,34,0.98);
+      display:flex;align-items:center;justify-content:center;
+      z-index:9999;
+    }
+    .group-modal-content {
+      background:var(--primary-light);
+      border-radius:16px;
+      padding:2rem 2.5rem;
+      box-shadow:0 4px 36px var(--accent-magenta);
+      min-width:280px;max-width:90vw;
+      text-align:center;
+      color:var(--text-main);
+      border: 1px solid var(--accent-cyan);
+    }
+    .group-modal-content h2 {
+      color:var(--accent-magenta);
+      font-size:1.28rem;
+      margin-bottom:1.1rem;
+      font-family:'Orbitron',Arial,sans-serif;
+    }
+    .group-modal-content input {
+      width:90%;
+      padding:9px 12px;
+      border-radius:8px;
+      border:none;
+      margin-bottom:1rem;
+      font-size:1.09rem;
+      font-family:'Roboto',Arial,sans-serif;
+      background:var(--primary-mid);
+      color:var(--accent-cyan);
+      box-shadow:0 2px 10px var(--accent-magenta);
+    }
+    .group-modal-content button {
+      background:var(--accent-cyan);
+      color:var(--accent-magenta);
+      padding:8px 22px;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      font-family:'Orbitron',Arial,sans-serif;
+      font-weight:bold;
+      font-size:1.04rem;
+      letter-spacing:1px;
+      margin-right:14px;
+      transition:background 0.15s,color 0.15s;
+    }
+    .group-modal-content button:last-child {
+      background:var(--accent-magenta);
+      color:var(--accent-cyan);
+      margin-right:0;
+    }
+    .group-modal-content .trial-info {
+      color: var(--accent-cyan);
+      background: var(--primary-mid);
+      border-radius: 8px;
+      margin: 1rem 0;
+      padding: 0.5rem;
+      font-size: 1.03rem;
+    }
+    .subscription-section {
+      margin: 2rem 0;
+      background: var(--primary-light);
+      padding: 1.5rem 1rem;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: 0 2px 24px var(--primary-mid);
+      border: 1px solid var(--accent-magenta);
+    }
+    .subscription-section h2 {
+      font-size: 1.3rem;
+      color: var(--accent-magenta);
+      margin-bottom: 1rem;
+      font-family: 'Orbitron', Arial, sans-serif;
+      letter-spacing: 2px;
+    }
+    .subscription-section p {
+      color: var(--accent-cyan);
+      margin-top: 1rem;
+      font-size: 1.05rem;
+    }
+    .donate-btn, .subscribe-btn, .card-btn {
+      background: var(--accent-magenta);
+      color: var(--accent-cyan);
+      padding: 10px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 1rem;
+      font-size: 1.05rem;
+      font-family: 'Orbitron', Arial, sans-serif;
+      font-weight: bold;
+      letter-spacing: 1px;
+      transition: background 0.15s, color 0.15s;
+      box-shadow: 0 2px 12px var(--accent-magenta);
+    }
+    .donate-btn:hover, .subscribe-btn:hover, .card-btn:hover {
+      background: var(--accent-cyan);
+      color: var(--accent-magenta);
+    }
+    h1, h2 {
+      color: var(--accent-cyan);
+      font-family: 'Orbitron', Arial, sans-serif;
+      letter-spacing: 2px;
+    }
+    .footer {
+      background: var(--footer-bg);
+      color: var(--accent-magenta);
+      padding: 2.4rem 0 1.1rem 0;
+      text-align: center;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      font-family: 'Orbitron', Arial, sans-serif;
+      border-top: 2px solid var(--accent-cyan);
+    }
+    @media (max-width: 650px) {
+      .games-grid { flex-direction: column; gap: 1.3rem; }
+      .game-card { width: 96%; }
+      main { padding: 1rem 0.2rem; }
+      .hero { padding: 1rem 0.5rem;}
+    }
+  </style>
+</head>
+<body>
+  <nav id="navbar"></nav>
+  <main id="main"></main>
+  <footer class="footer">
+    © <span id="year"></span> ADM GAMING WORLD. All rights reserved.
+  </footer>
+  <div id="group-modal-root"></div>
+  <script>
+    // --- Demo game data ---
+    const games = [
+      {
+        name: 'Minecraft',
+        desc: 'Craft, build, and explore endless worlds. Join the ADM Minecraft group!',
+        img: 'https://upload.wikimedia.org/wikipedia/en/5/51/Minecraft_cover.png',
+      },
+      {
+        name: 'Fortnite',
+        desc: 'Drop in, build, and battle to be the last one standing. Join the Fortnite group!',
+        img: 'https://upload.wikimedia.org/wikipedia/en/thumb/0/09/Fortnite_box_art.png/220px-Fortnite_box_art.png',
+      },
+      {
+        name: 'FC 25',
+        desc: 'Play EA FC 25, join tournaments, and share your team! Join our club.',
+        img: 'https://assets-prd.ignimgs.com/2024/07/09/ea-sports-fc-25-button-1716758848314.jpg',
+      },
+      {
+        name: 'Spider-Man',
+        desc: 'Swing through NYC and team up as heroes. Join the Spider-Man group!',
+        img: 'https://upload.wikimedia.org/wikipedia/en/a/a8/Spider-Man_PS4_cover.jpg',
+      },
+      {
+        name: 'Red Dead Redemption',
+        desc: 'Ride and survive the wild west with our group. Join the RDR community!',
+        img: 'https://upload.wikimedia.org/wikipedia/en/4/44/Red_Dead_Redemption.jpg',
+      },
+    ];
+
+    // --- Demo group members (fake, you can edit or add more) ---
+    const groupMembers = {
+      'Minecraft': ['Adam Bawuro', 'Lucy Gamer'],
+      'Fortnite': ['Jay Storm', 'Alfa Bravo'],
+      'FC 25': ['Musa Pro', 'Anna Football'],
+      'Spider-Man': ['Peter Parker', 'Miles Morales'],
+      'Red Dead Redemption': ['Arthur Morgan', 'John Marston'],
+    };
+
+    // --- State/Navigation
+    const pages = ['Home', 'Games', 'Groups', 'Blog', 'Contact'];
+    let currentPage = 'Home', currentGame = null;
+
+    // --- Navbar
+    function renderNav() {
+      navbar.innerHTML =
+        `<span class="brand">ADM GAMING WORLD</span>` +
+        pages.map(p =>
+          `<button class="${p === currentPage ? 'active' : ''}" onclick="gotoPage('${p}')">${p}</button>`
+        ).join('');
+    }
+    function gotoPage(page) {
+      currentPage = page; currentGame = null;
+      renderNav();
+      renderPage();
+      window.scrollTo(0,0);
+    }
+
+    // ---- Ad Banner
+    function AdBanner() {
+      return `<div class="ad-banner">
+        <!-- Replace with your real AdSense code -->
+        <p>Ad Banner (Insert AdSense code here)</p>
+      </div>`;
+    }
+
+    // ---- Donation
+    function Donation() {
+      return `<div style="margin:2rem 0;">
+        <h2>Support Us!</h2>
+        <form action="https://www.paypal.com/donate" method="post" target="_blank">
+          <input type="hidden" name="business" value="your-paypal-email@example.com" />
+          <input type="hidden" name="currency_code" value="USD" />
+          <button type="submit" class="donate-btn">Donate via PayPal</button>
+        </form>
+      </div>`;
+    }
+
+    // ---- Subscription Section
+    function Subscription(showTrial = false) {
+      return `<div class="subscription-section">
+        <h2>Become a VIP Member</h2>
+        <div>
+          <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" style="display:inline-block;">
+            <input type="hidden" name="cmd" value="_xclick-subscriptions">
+            <input type="hidden" name="business" value="your-paypal-email@example.com">
+            <input type="hidden" name="item_name" value="ADM GAMING WORLD Membership">
+            <input type="hidden" name="currency_code" value="USD">
+            <input type="hidden" name="a3" value="10.00">
+            <input type="hidden" name="p3" value="1">
+            <input type="hidden" name="t3" value="M">
+            <input type="hidden" name="src" value="1">
+            <input type="hidden" name="sra" value="1">
+            <button type="submit" class="subscribe-btn">Subscribe Monthly ($10) with PayPal</button>
+          </form>
+          <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" style="display:inline-block; margin-left:16px;">
+            <input type="hidden" name="cmd" value="_xclick-subscriptions">
+            <input type="hidden" name="business" value="your-paypal-email@example.com">
+            <input type="hidden" name="item_name" value="ADM GAMING WORLD Membership">
+            <input type="hidden" name="currency_code" value="USD">
+            <input type="hidden" name="a3" value="100.00">
+            <input type="hidden" name="p3" value="1">
+            <input type="hidden" name="t3" value="Y">
+            <input type="hidden" name="src" value="1">
+            <input type="hidden" name="sra" value="1">
+            <button type="submit" class="subscribe-btn">Subscribe Yearly ($100) with PayPal</button>
+          </form>
+        </div>
+        <div style="margin-top:1.2rem;">
+          <a href="https://buy.stripe.com/test_eVa7sA3w3dM3eK8aEE" target="_blank">
+            <button class="card-btn">Subscribe with Bank Card</button>
+          </a>
+        </div>
+        <p>Subscribe for exclusive access, VIP benefits, and to support ADM GAMING WORLD!</p>
+        ${showTrial ? `<div style="margin-top:1.3rem;"><b>Already used your free trial? <br>Subscribe to keep group access!</b></div>` : ''}
+      </div>`;
+    }
+
+    // ---- 1-Day Trial Logic ---
+    function hasTrialExpired(email) {
+      const trial = JSON.parse(localStorage.getItem('adm_trial_' + email) || '{}');
+      if (!trial.start) return false; // not started
+      const now = Date.now();
+      return now - trial.start > 24 * 60 * 60 * 1000; // 1 day in ms
+    }
+    function setTrialStart(email) {
+      localStorage.setItem('adm_trial_' + email, JSON.stringify({start: Date.now()}));
+    }
+    function getTrialTimeLeft(email) {
+      const trial = JSON.parse(localStorage.getItem('adm_trial_' + email) || '{}');
+      if (!trial.start) return null;
+      const leftMs = 24 * 60 * 60 * 1000 - (Date.now() - trial.start);
+      if (leftMs <= 0) return 0;
+      const hours = Math.floor(leftMs / (60*60*1000));
+      const mins = Math.floor((leftMs % (60*60*1000)) / (60*1000));
+      return `${hours}h ${mins}m`;
+    }
+
+    // ---- Games
+    function renderGames() {
+      return `<h1>Our Official Games</h1>
+        <div class="games-grid">
+        ${games.map(game => `
+          <div class="game-card">
+            <img src="${game.img}" alt="${game.name}" />
+            <h2>${game.name}</h2>
+            <p>${game.desc}</p>
+            <button onclick="openGroupModal('${game.name}')">Join ${game.name} Group</button>
+          </div>
+        `).join('')}
+        </div>`;
+    }
+
+    // ---- Groups Page
+    function renderGroups() {
+      return `<h1>Game Groups & Members</h1>
+        <div class="games-grid">
+        ${games.map(game => `
+          <div class="game-card">
+            <img src="${game.img}" alt="${game.name}" />
+            <h2>${game.name}</h2>
+            <button onclick="openGroupModal('${game.name}')">Join Group</button>
+            <div class="group-list">
+              <h2>${game.name} Group Members</h2>
+              <ul>
+                ${(groupMembers[game.name]||[]).map(m => `<li>${m}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        `).join('')}
+        </div>
+        <p style="color:var(--text-secondary);text-align:center;">Join a group to chat, compete, and meet fellow fans! Subscription required after trial.</p>`;
+    }
+
+    // ---- Blog
+    const blogPosts = [
+      {title:"Welcome to ADM GAMING WORLD!",date:"2025-09-02",content:"Your official portal for gaming groups! Join Minecraft, Fortnite, FC 25, Spider-Man, Red Dead Redemption, and more. Subscribe for VIP access."},
+      {title:"How does the 1-day free trial work?",date:"2025-09-02",content:"Join any group for free for 1 day. After that, subscribe monthly/yearly to keep access."},
+      {title:"Become a VIP Member",date:"2025-09-02",content:"Get exclusive access, special rewards, and support our community by subscribing monthly or yearly via PayPal or card."}
+    ];
+    let blogShow = null;
+    function Blog() {
+      if (blogShow !== null) {
+        return `<button onclick="blogShow=null;renderPage()" class="subscribe-btn" style="background:var(--accent-cyan);color:var(--accent-magenta);margin-bottom:1rem;">Back to Blog</button>
+          <h1>${blogPosts[blogShow].title}</h1>
+          <p><em>${blogPosts[blogShow].date}</em></p>
+          <p>${blogPosts[blogShow].content}</p>`;
+      }
+      return `<h1>Blog & News</h1>
+        <ul class="blog-list">
+          ${blogPosts.map((post,i)=>
+            `<li><button onclick="blogShow=${i};renderPage()">${post.title}</button> <span>(${post.date})</span></li>`
+          ).join('')}
+        </ul>`;
+    }
+
+    // ---- Contact
+    function Contact() {
+      return `<h1>Contact & Support</h1>
+        <p>Email: your@email.com</p>
+        ${Donation()}
+        ${Subscription()}`;
+    }
+
+    // ---- Group Join Modal
+    function openGroupModal(gameName) {
+      const modalRoot = document.getElementById('group-modal-root');
+      modalRoot.innerHTML = `
+        <div class="game-group-modal" onclick="closeGroupModal(event)">
+          <div class="group-modal-content" onclick="event.stopPropagation()">
+            <h2>Join ${gameName} Group</h2>
+            <form id="groupJoinForm">
+              <input type="text" id="groupUserName" placeholder="Your Name" required /><br/>
+              <input type="email" id="groupUserEmail" placeholder="Your Email" required /><br/>
+              <button type="button" onclick="handleGroupJoin('${gameName}')">Join Group</button>
+              <button type="button" onclick="closeGroupModal()">Cancel</button>
+            </form>
+            <div class="trial-info" id="trialMessage"></div>
+          </div>
+        </div>
+      `;
+    }
+    function closeGroupModal(event) {
+      if (!event || event.target.className === 'game-group-modal') {
+        document.getElementById('group-modal-root').innerHTML = '';
+      }
+    }
+    function handleGroupJoin(gameName) {
+      const name = document.getElementById('groupUserName').value.trim();
+      const email = document.getElementById('groupUserEmail').value.trim().toLowerCase();
+      const trialMsg = document.getElementById('trialMessage');
+      if (!name || !email) {
+        alert('Please enter your name and email.');
+        return;
+      }
+      // Check trial status
+      if (hasTrialExpired(email)) {
+        trialMsg.innerHTML = Subscription(true);
+        return;
+      }
+      // Update trial status
+      if (!getTrialTimeLeft(email)) setTrialStart(email);
+      // Add to demo list (real site needs backend)
+      if (!groupMembers[gameName]) groupMembers[gameName] = [];
+      groupMembers[gameName].push(name + " (Trial/VIP)");
+      closeGroupModal();
+      alert(`Welcome to the ${gameName} group, ${name}! You have 1 day free trial. After that, please subscribe to keep access.`);
+      renderPage();
+    }
+
+    // ---- Main Renderer
+    function renderPage() {
+      let html = '';
+      if (currentPage === 'Home') {
+        html = AdBanner() +
+          `<div class="hero">
+             <h1>ADM GAMING WORLD</h1>
+             <p>Your official gaming hub. Join groups for Minecraft, Fortnite, FC 25, Spider-Man, Red Dead Redemption. 1-day FREE trial for all new members! Subscribe for full VIP access and connect worldwide!</p>
+             <button class="cta-btn" onclick="gotoPage('Games')">Explore Games</button>
+           </div>
+           ${Subscription()}
+           <section>
+             <h2>Featured Games</h2>
+             <div class="games-grid">
+               ${games.map(game => `
+                 <div class="game-card">
+                   <img src="${game.img}" alt="${game.name}" />
+                   <h2>${game.name}</h2>
+                   <p>${game.desc}</p>
+                   <button onclick="openGroupModal('${game.name}')">Join Group</button>
+                 </div>
+               `).join('')}
+             </div>
+           </section>`;
+      }
+      else if (currentPage === 'Games') html = renderGames();
+      else if (currentPage === 'Groups') html = renderGroups();
+      else if (currentPage === 'Blog') html = Blog();
+      else if (currentPage === 'Contact') html = Contact();
+      main.innerHTML = html;
+    }
+
+    // ---- Init
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderNav();
+    renderPage();
+  </script>
+</body>
+</html>
